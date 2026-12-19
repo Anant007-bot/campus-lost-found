@@ -1,0 +1,14 @@
+# One free Render web service: builds the React site, then FastAPI serves both the API and the site.
+services:
+  - type: web
+    name: campus-lost-found
+    runtime: python
+    plan: free
+    buildCommand: cd frontend && npm ci && npm run build && cd ../backend && pip install -r requirements.txt
+    startCommand: cd backend && uvicorn app.main:site --host 0.0.0.0 --port $PORT
+    healthCheckPath: /stats
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: ADMIN_PASSWORD
+        sync: false # Render asks for it on first deploy; never commit it

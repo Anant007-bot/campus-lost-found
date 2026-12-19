@@ -1,0 +1,9 @@
+node_modules/
+frontend/dist/
+venv/
+.venv/
+__pycache__/
+*.db
+.impeccable/mocks/
+.impeccable/review/
+.DS_Store
